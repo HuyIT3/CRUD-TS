@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>CRUD Users</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    h1, h2 { color: #333; }
+    table { border-collapse: collapse; width: 100%; margin-bottom: 20px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background-color: #f2f2f2; }
+    form input, form select, form button { margin: 5px; padding: 6px; }
+    form { display: flex; flex-wrap: wrap; gap: 5px; }
+  </style>
+</head>
+<body>
+  <h1>User List</h1>
+  <table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>First Name</th>
+      <th>Last Name</th>
+      <th>Email</th>
+      <th>Address</th>
+      <th>Phone</th>
+      <th>Gender</th>
+      <th>Role ID</th>
+      <th>Position ID</th>
+      <th>Image</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% if (users && users.length > 0) { %>
+      <% users.forEach(user => { %>
+        <tr>
+          <td><%= user.id %></td>
+          <td><%= user.firstName %></td>
+          <td><%= user.lastName %></td>
+          <td><%= user.email %></td>
+          <td><%= user.address %></td>
+          <td><%= user.phoneNumber %></td>
+          <td><%= Number(user.gender) === 1 ? 'Male' : 'Female' %></td>
+          <td><%= user.roleId %></td>
+          <td><%= user.positionId %></td>
+          <td><img src="<%= user.image %>" width="50"></td>
+          <td>
+            <a href="/edit/<%= user.id %>">Edit</a> |
+            <form action="/delete/<%= user.id %>" method="POST" style="display:inline;">
+              <button type="submit" onclick="return confirm('Delete this user?')">Delete</button>
+            </form>
+          </td>
+        </tr>
+      <% }); %>
+    <% } else { %>
+      <tr><td colspan="11">No users yet</td></tr>
+    <% } %>
+  </tbody>
+</table>
+
+
+  <h2>Add New User</h2>
+  <form action="/create-user" method="POST">
+    <input type="text" name="firstName" placeholder="First Name" required />
+    <input type="text" name="lastName" placeholder="Last Name" required />
+    <input type="email" name="email" placeholder="Email" required />
+    <input type="password" name="password" placeholder="Password" required />
+    <input type="text" name="address" placeholder="Address" />
+    <input type="text" name="phoneNumber" placeholder="Phone Number" />
+    <select name="gender">
+      <option value="1">Male</option>
+      <option value="0">Female</option>
+    </select>
+    <input type="text" name="image" placeholder="Image URL" />
+    <input type="text" name="roleId" placeholder="Role ID" />
+    <input type="text" name="positionId" placeholder="Position ID" />
+    <button type="submit">Add User</button>
+  </form>
+</body>
+</html>

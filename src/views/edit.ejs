@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Edit User</title>
+</head>
+<body>
+  <h1>Edit User</h1>
+  <form action="/edit/<%= user.id %>" method="POST">
+    <input type="text" name="firstName" value="<%= user.firstName %>" required />
+    <input type="text" name="lastName" value="<%= user.lastName %>" required />
+    <input type="email" name="email" value="<%= user.email %>" required />
+    <input type="password" name="password" value="<%= user.password %>" required />
+    <input type="text" name="address" value="<%= user.address %>" />
+    <input type="text" name="phoneNumber" value="<%= user.phoneNumber %>" />
+    <select name="gender">
+      <option value="1" <%= user.gender === 1 ? 'selected' : '' %>>Male</option>
+      <option value="0" <%= user.gender === 0 ? 'selected' : '' %>>Female</option>
+    </select>
+    <input type="text" name="image" value="<%= user.image %>" />
+    <input type="text" name="roleId" value="<%= user.roleId %>" />
+    <input type="text" name="positionId" value="<%= user.positionId %>" />
+    <button type="submit">Save</button>
+  </form>
+</body>
+</html>
